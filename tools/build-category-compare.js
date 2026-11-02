@@ -147,8 +147,7 @@ const compare = fill(fs.readFileSync("tools/compare-template.html", "utf8"), {
   BASE, TITLE: "Am I Eligible? redesign comparison", NAV: nav, LIVE_URL: BASE + "/guide/am-i-eligible", LIVE_PATH: "/guide/am-i-eligible",
   VARIANTS: JSON.stringify([
     { id: "control", title: "Control (live)", note: "Replica of today's Am I Eligible", src: "../control-am-i-eligible/" },
-    { id: "current", title: "Redesign (current brand)", note: "New layout in today's look", src: "../am-i-eligible/?design=current" },
-    { id: "redesign", title: "Redesign (new brand)", note: "New layout in the new brand guidelines", src: "../am-i-eligible/?design=redesign" },
+    { id: "current", title: "Redesign", note: "New layout in today's look", src: "../am-i-eligible/" },
     { id: "wireframe", title: "SEO wireframe", note: "Layout from the category wireframe", src: "../wireframe-am-i-eligible/" }
   ], null, 2)
 });

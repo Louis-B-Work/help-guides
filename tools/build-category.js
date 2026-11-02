@@ -140,7 +140,10 @@ const ld = {
     { "@type": "ItemList", name: "Most Popular", itemListElement: POPULAR.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: titleCase(g.title), url: liveUrl(g) })) }
   ]
 };
+// This page has one design (the redesign in today's brand), so there is no switch: no cog, no redesign-brand stylesheet, no design script.
 head = head
+  .replace(/<script>try\{var p=new URLSearchParams[\s\S]*?<\/script>\n?/, "")
+  .replace(/<link rel="stylesheet" href="assets\/redesign\.css">\n?/, "")
   .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(CATEGORY.metaTitle)}</title>`)
   .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(CATEGORY.metaDescription)}">`)
   .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${BASE}/guide/am-i-eligible">`)
@@ -251,7 +254,6 @@ ${dock}
 <script src="assets/ai-search.js"></script>
 <script src="assets/page.js"></script>
 <script src="assets/category.js"></script>
-<script src="assets/cog.js"></script>
 </body>
 </html>
 `;
@@ -259,7 +261,7 @@ ${dock}
 // The page is served at /am-i-eligible/, one level below the site root, so shared assets are referenced with ../
 const OUT_DIR = "am-i-eligible";
 const html = `<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-design="current">
 ${head}
 ${body}`
   .replace(/(href|src)="assets\//g, '$1="../assets/')
