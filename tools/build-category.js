@@ -104,7 +104,7 @@ const POPULAR = [
 
 const CATEGORY = {
   name: "Am I Eligible?",
-  intro: "Not sure if you will be accepted? These guides explain what car finance lenders check, from income and employment to age, address history and credit, and what you can do to improve your chances. Find out which documents to have ready, how long approval takes, and whether being self-employed, on benefits or new to a job changes your options.",
+  intro: "What lenders check, and how to improve your chances: from income and employment to age, address and credit.",
   metaTitle: "Am I Eligible for Car Finance? Eligibility Guides | Car Finance 247",
   metaDescription: "Find out if you can get car finance. Guides on what lenders look for, documents, approval times, self-employed, benefits, age and credit history."
 };
@@ -177,16 +177,15 @@ const body = `<body class="bg-white antialiased">
 ${header}
 
 <main>
-  <!-- Breadcrumb strip -->
-  <div class="hero-bg h-20" aria-hidden="true"></div>
-  <nav aria-label="Breadcrumb" class="bg-tint py-2 px-4 text-xs"><div class="max-w-screen-lg mx-auto"><a href="./" class="text-primary font-semibold hover:underline">Help &amp; Advice</a> <span aria-hidden="true" class="mx-1">&rsaquo;</span> <span>${esc(CATEGORY.name)}</span></div></nav>
-
-  <!-- Title and search: H1 is the category name only -->
-  <section class="px-4 pt-10 text-center" aria-labelledby="page-title">
-    <h1 id="page-title" class="text-5xl max-md:text-4xl font-bold leading-tight">${esc(CATEGORY.name)}</h1>
+  <!-- Hero: breadcrumb and H1 (the category name only) on purple, with the white AI search bar overlapping its edge -->
+  <section class="hero-bg text-white pt-32 pb-16 px-4 text-center" aria-labelledby="page-title">
+    <nav aria-label="Breadcrumb" class="text-sm mb-3"><a href="../" class="underline hover:no-underline">Help &amp; Advice</a> <span aria-hidden="true" class="mx-1">&rsaquo;</span> <span>${esc(CATEGORY.name)}</span></nav>
+    <h1 id="page-title" class="text-6xl max-md:text-4xl font-bold leading-tight">${esc(CATEGORY.name)}</h1>
   </section>
-  ${searchStrip.replace("bg-tint px-4 pb-4", "px-4 pb-2 pt-6").replace("-mt-7", "mt-0")}
-  <section class="px-4 pt-6" aria-label="About this section"><p class="max-w-3xl mx-auto text-sm">${esc(CATEGORY.intro)}</p></section>
+
+  ${searchStrip}
+
+  <section class="px-4 pt-8" aria-label="About this section"><p class="max-w-xl mx-auto text-center">${esc(CATEGORY.intro)}</p></section>
 
   <!-- Most popular: every card is in the HTML with a real link; the carousel only scrolls what is already there -->
   <section class="px-4 pt-12 pb-10" aria-labelledby="popular-h">

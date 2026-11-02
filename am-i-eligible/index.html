@@ -146,17 +146,15 @@ tailwind.config = { theme: { extend: {
 </header>
 
 <main>
-  <!-- Breadcrumb strip -->
-  <div class="hero-bg h-20" aria-hidden="true"></div>
-  <nav aria-label="Breadcrumb" class="bg-tint py-2 px-4 text-xs"><div class="max-w-screen-lg mx-auto"><a href="../" class="text-primary font-semibold hover:underline">Help &amp; Advice</a> <span aria-hidden="true" class="mx-1">&rsaquo;</span> <span>Am I Eligible?</span></div></nav>
-
-  <!-- Title and search: H1 is the category name only -->
-  <section class="px-4 pt-10 text-center" aria-labelledby="page-title">
-    <h1 id="page-title" class="text-5xl max-md:text-4xl font-bold leading-tight">Am I Eligible?</h1>
+  <!-- Hero: breadcrumb and H1 (the category name only) on purple, with the white AI search bar overlapping its edge -->
+  <section class="hero-bg text-white pt-32 pb-16 px-4 text-center" aria-labelledby="page-title">
+    <nav aria-label="Breadcrumb" class="text-sm mb-3"><a href="../" class="underline hover:no-underline">Help &amp; Advice</a> <span aria-hidden="true" class="mx-1">&rsaquo;</span> <span>Am I Eligible?</span></nav>
+    <h1 id="page-title" class="text-6xl max-md:text-4xl font-bold leading-tight">Am I Eligible?</h1>
   </section>
+
   <!-- AI helper search: overlaps the hero edge over a tint strip -->
-  <div class="px-4 pb-2 pt-6">
-    <div class="max-w-3xl mx-auto mt-0" id="hero-search">
+  <div class="bg-tint px-4 pb-4">
+    <div class="max-w-3xl mx-auto -mt-7" id="hero-search">
       <form data-ai-form role="search" aria-label="Ask our AI helper" class="relative">
         <div class="ai-field bg-white rounded-lg shadow-lg flex items-center">
           <svg class="absolute left-4 w-5 h-5 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/></svg>
@@ -171,7 +169,8 @@ tailwind.config = { theme: { extend: {
       <p class="mt-2 text-center text-xs text-gray-500">AI helper. Guidance only, not financial advice.</p>
     </div>
   </div>
-  <section class="px-4 pt-6" aria-label="About this section"><p class="max-w-3xl mx-auto text-sm">Not sure if you will be accepted? These guides explain what car finance lenders check, from income and employment to age, address history and credit, and what you can do to improve your chances. Find out which documents to have ready, how long approval takes, and whether being self-employed, on benefits or new to a job changes your options.</p></section>
+
+  <section class="px-4 pt-8" aria-label="About this section"><p class="max-w-xl mx-auto text-center">What lenders check, and how to improve your chances: from income and employment to age, address and credit.</p></section>
 
   <!-- Most popular: every card is in the HTML with a real link; the carousel only scrolls what is already there -->
   <section class="px-4 pt-12 pb-10" aria-labelledby="popular-h">
