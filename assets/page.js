@@ -27,75 +27,16 @@
     }
   };
 
-  /* ---------- Recently updated: one swipeable page per 3 guides ---------- */
-  const track = document.getElementById("recent-track");
-  if (track && window.GUIDES) {
-    const ago = (iso) => {
-      const d = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / DAY));
-      if (d < 1) return "today";
-      if (d < 7) return d === 1 ? "1 day ago" : d + " days ago";
-      if (d < 30) { const w = Math.floor(d / 7); return w === 1 ? "1 week ago" : w + " weeks ago"; }
-      const m = Math.floor(d / 30);
-      return m === 1 ? "1 month ago" : m + " months ago";
-    };
-
-    // Display-only Title Case for guide titles (the data keeps the live site's wording). Acronyms and existing capitals are kept.
-    const SMALL = new Set(["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "vs", "with"]);
-    const titleCase = (t) => {
-      const words = t.split(" ");
-      return words.map((w, i) => {
-        const bare = w.toLowerCase().replace(/[^a-z]/g, "");
-        const afterColon = i > 0 && /[:?]$/.test(words[i - 1]);
-        const small = SMALL.has(bare) && i > 0 && i < words.length - 1 && !afterColon;
-        if (small) return w.toLowerCase();
-        return w.replace(/[A-Za-z]/, (c) => c.toUpperCase());
-      }).join(" ");
-    };
-
-    // Guides without their own photo borrow one from their topic's pool, varied by title so neighbours differ.
-    const pickFallback = (g) => {
-      const pool = (window.TOPIC_IMAGES || {})[g.topic];
-      if (!pool || !pool.length) return null;
-      let h = 0;
-      for (const c of g.t) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-      return pool[h % pool.length];
-    };
-
-    const row = (g, last) => {
-      const li = el("li", last ? "" : "border-b border-gray-200");
-      const a = el("a", "flex items-center gap-4 py-4 hover:bg-tint/60");
-      a.href = g.u;
-      let thumb;
-      const src = g.img || pickFallback(g);
-      if (src) {
-        thumb = el("img", "w-20 h-16 rounded object-cover shrink-0");
-        thumb.src = src;
-        thumb.alt = "";
-        thumb.loading = "lazy";
-      } else {
-        thumb = el("span", "w-20 h-16 rounded bg-[#E8E6F5] flex items-center justify-center shrink-0 text-[#8b86c9]", "▤");
-        thumb.setAttribute("aria-hidden", "true");
-      }
-      const body = el("span", "flex-1 min-w-0");
-      const title = el("span", "block font-medium text-gray-800", titleCase(g.t));
-      if (Date.now() - new Date(g.updated).getTime() < 7 * DAY) {
-        title.append(" ", el("span", "new-badge ml-1 align-middle text-xs bg-[#D8F0E3] text-[#1d6b45] px-2 py-0.5 rounded", "New"));
-      }
-      const meta = el("span", "block text-sm text-gray-500", "Updated " + ago(g.updated) + " · " + (CATEGORY[g.topic] || ""));
-      body.append(title, meta);
-      a.append(thumb, body, el("span", "text-gray-500 text-xl", "›"));
-      li.appendChild(a);
-      return li;
-    };
-
-    const items = [...window.GUIDES].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 9);
-    for (let i = 0; i < items.length; i += PAGE_SIZE) {
-      const ul = el("ul", "w-full shrink-0");
-      const slice = items.slice(i, i + PAGE_SIZE);
-      slice.forEach((g, n) => ul.appendChild(row(g, n === slice.length - 1)));
-      track.appendChild(ul);
-    }
-  }
+  /* ---------- Recently updated: the cards are in the HTML; only the "New" call-out is kept in step with today's date ---------- */
+  document.querySelectorAll("#recent-track li").forEach((li) => {
+    const t = li.querySelector("time");
+    const title = li.querySelector(".font-medium");
+    if (!t || !title) return;
+    const fresh = Date.now() - new Date(t.dateTime).getTime() < 7 * DAY;
+    const badge = title.querySelector(".new-badge");
+    if (fresh && !badge) title.append(" ", el("span", "new-badge ml-1 align-middle text-xs bg-[#D8F0E3] text-[#1d6b45] px-2 py-0.5 rounded", "New"));
+    if (!fresh && badge) badge.remove();
+  });
 
   /* ---------- Scroll-snap carousels (swipe on touch, dots + arrows) ---------- */
   document.querySelectorAll("[data-carousel]").forEach((root) => {

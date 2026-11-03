@@ -123,7 +123,7 @@
     foot.className = "mt-3 text-xs text-gray-500";
     foot.textContent = "AI-generated guidance, not financial advice. ";
     const a = document.createElement("a");
-    a.href = "/guide/am-i-eligible";
+    a.href = "https://www.carfinance247.co.uk/guide/am-i-eligible";
     a.className = "text-primary font-semibold hover:underline";
     a.textContent = "Check your eligibility";
     foot.appendChild(a);

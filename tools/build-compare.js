@@ -124,8 +124,7 @@ const compare = fill(fs.readFileSync("tools/compare-template.html", "utf8"), {
   BASE, TITLE: "Guides redesign comparison", NAV: nav, LIVE_URL: BASE + "/guides", LIVE_PATH: "/guides",
   VARIANTS: JSON.stringify([
     { id: "control", title: "Control (live)", note: "Replica of today's /guides", src: "../control/" },
-    { id: "current", title: "Redesign (current brand)", note: "New layout in today's look", src: "../?design=current" },
-    { id: "redesign", title: "Redesign (new brand)", note: "New layout in the new brand guidelines", src: "../?design=redesign" },
+    { id: "current", title: "Redesign", note: "New layout in today's look", src: "../" },
     { id: "wireframe", title: "SEO wireframe (PDF)", note: "Layout from the UX recommendations PDF", src: "../wireframe/" }
   ], null, 2)
 });
