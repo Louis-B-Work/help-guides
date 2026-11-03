@@ -38,6 +38,16 @@
     if (!fresh && badge) badge.remove();
   });
 
+  /* ---------- Recently updated, 2 columns (v2): on phones the second column sits behind a "Show more" button ---------- */
+  document.querySelectorAll("[data-more-btn]").forEach((btn) => {
+    const more = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", () => {
+      const open = more.classList.toggle("max-md:hidden") === false;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Show fewer" : "Show 4 more";
+    });
+  });
+
   /* ---------- Scroll-snap carousels (swipe on touch, dots + arrows) ---------- */
   document.querySelectorAll("[data-carousel]").forEach((root) => {
     const t = root.querySelector("[data-track]");

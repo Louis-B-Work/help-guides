@@ -51,23 +51,28 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let idx = 0, focused = false;
 
+  // [data-ai-roll] elements (the "Ask Carla …" title on the v2 homepage) show the same question as the search bars
+  const rolls = [...document.querySelectorAll("[data-ai-roll]")];
+  const asSentence = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  const show = (box, text) => {
+    box.replaceChildren();
+    const s = document.createElement("span");
+    s.textContent = text;
+    box.appendChild(s);
+  };
   const showGhost = (text) => {
-    bars.forEach((b) => {
-      b.ghost.replaceChildren();
-      const s = document.createElement("span");
-      s.textContent = text;
-      b.ghost.appendChild(s);
-    });
+    bars.forEach((b) => b.ghost && show(b.ghost, text));
+    rolls.forEach((r) => show(r, asSentence(text)));
   };
   const syncGhostVisibility = () =>
-    bars.forEach((b) => b.ghost.classList.toggle("hidden-ghost", b.input.value.length > 0));
+    bars.forEach((b) => b.ghost && b.ghost.classList.toggle("hidden-ghost", b.input.value.length > 0));
 
   function rotate() {
     if (focused || bars.some((b) => b.input.value)) return;
     const next = (idx + 1) % SUGGESTIONS.length;
     const swap = () => { idx = next; showGhost(SUGGESTIONS[idx]); };
     if (reduceMotion) return swap();
-    bars.forEach((b) => b.ghost.firstElementChild && b.ghost.firstElementChild.classList.add("out"));
+    [...bars.map((b) => b.ghost), ...rolls].forEach((g) => g && g.firstElementChild && g.firstElementChild.classList.add("out"));
     setTimeout(swap, 340);
   }
   showGhost(SUGGESTIONS[0]);

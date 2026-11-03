@@ -125,6 +125,7 @@ const compare = fill(fs.readFileSync("tools/compare-template.html", "utf8"), {
   VARIANTS: JSON.stringify([
     { id: "control", title: "Control (live)", note: "Replica of today's /guides", src: "../control/" },
     { id: "current", title: "Redesign", note: "New layout in today's look", src: "../" },
+    { id: "v2", title: "Redesign v2", note: "Ask Carla hero, videos first, banded sections", src: "../v2/" },
     { id: "wireframe", title: "SEO wireframe (PDF)", note: "Layout from the UX recommendations PDF", src: "../wireframe/" }
   ], null, 2)
 });
