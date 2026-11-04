@@ -2,6 +2,7 @@
 // Recently Updated in two columns, tinted section bands). Head, header, footer, sprite, sticky dock, videos, calculators, CTA, the
 // popular cards (shown as Most Helpful) and the recent cards are taken from index.html, so run tools/build-home.js first.   Run from the project root:  node tools/build-v2.js
 const fs = require("fs");
+const askHero = require("./ask-hero");
 
 const index = fs.readFileSync("index.html", "utf8");
 const pick = (re, what) => { const m = index.match(re); if (!m) throw new Error("index.html: could not find " + what); return m[0]; };
@@ -14,7 +15,7 @@ const head = pick(/<head>[\s\S]*?<\/head>/, "head")
 const header = pick(/<header[\s\S]*?<\/header>/, "header");
 const footer = pick(/<footer[\s\S]*?<\/footer>/, "footer");
 const sprite = pick(/<svg width="0" height="0"[\s\S]*?<\/svg>/, "svg sprite");
-const dock = pick(/<!-- Sticky AI dock[\s\S]*?(?=<script src="assets\/guides\.js">)/, "AI dock");
+const dock = pick(/<!-- Sticky AI dock[\s\S]*?(?=<script src="assets\/guides\.js">)/, "AI dock").replace("Ask our AI helper", "Ask Carla, our AI assistant");
 const videos = pick(/<section class="px-4 pb-12" aria-labelledby="video-h">[\s\S]*?<\/section>/, "video section")
   .replace('class="px-4 pb-12"', 'class="band-tint px-4 py-12"');
 const calcs = pick(/<section class="px-4 pb-14" aria-labelledby="calc-h">[\s\S]*?<\/section>/, "calculators section")
@@ -45,34 +46,20 @@ const TOPICS = [
 ];
 const pills = TOPICS.map(([t, h]) => `        <li><a href="${h}" class="hero-pill block whitespace-nowrap rounded-full font-bold text-sm px-4 py-3">${t}</a></li>`).join("\n");
 
-const hero = `  <!-- Hero: title, Ask Carla search and topics, all on the purple -->
-  <section class="hero-bg text-white pt-32 pb-20 px-4 text-center" aria-labelledby="page-title">
-    <div class="max-w-3xl mx-auto">
-      <h1 id="page-title" class="text-4xl md:text-5xl font-bold leading-tight">Car Finance Guides</h1>
-      <p class="mt-3 text-sm max-w-[26rem] mx-auto text-white/90">Learn more about the different types of car finance, eligibility, credit scores and managing your agreement.</p>
-
-      <div id="hero-search" class="mt-20">
-        <h2 class="carla-title"><span class="sr-only">Ask Carla, our AI assistant, anything about car finance</span><span aria-hidden="true">Ask Carla <span class="carla-roll" data-ai-roll></span></span></h2>
-        <form data-ai-form role="search" aria-label="Ask Carla, our AI assistant" class="relative mt-3 text-left">
-          <div class="ai-field bg-white rounded-lg shadow-lg flex items-center">
-            <span class="ai-badge" aria-hidden="true"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/></svg></span>
-            <input data-ai-input type="text" autocomplete="off" placeholder="Type your question…" aria-label="Ask Carla anything about car finance" class="w-full bg-transparent text-dark-1 placeholder:text-gray-500 py-4 pl-[4rem] pr-28 rounded-lg outline-none focus:ring-4 focus:ring-teal/50 text-base">
-            <button type="submit" class="absolute right-2 h-10 px-4 rounded-md bg-primary text-white font-bold text-sm hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-teal/50">Ask Carla</button>
-          </div>
-          <p class="mt-3 text-sm text-center text-white">Carla can help you find the right guide, understand how car finance works and see what lenders look for.</p>
-          <div data-ai-panel hidden class="ai-panel mt-3 bg-white text-dark-1 rounded-2xl shadow-xl p-5" role="region" aria-live="polite" aria-label="Carla's answer"></div>
-        </form>
-      </div>
-
+const hero = askHero({
+  top: `      <h1 id="page-title" class="text-4xl md:text-5xl font-bold leading-tight">Car Finance Guides</h1>
+      <p class="mt-3 text-sm max-w-[26rem] mx-auto text-white/90">Learn more about the different types of car finance, eligibility, credit scores and managing your agreement.</p>`,
+  label: "car finance",
+  sentence: "Carla can help you find the right guide, understand how car finance works and see what lenders look for.",
+  below: `
       <div class="mt-10">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-white/90">Or browse by topic</h2>
         <ul class="hero-topics mt-4">
 ${pills}
         </ul>
         <p class="mt-5"><a href="${BASE}/guides" class="inline-flex items-center gap-1 text-white font-semibold text-sm underline hover:no-underline">See all guides <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></a></p>
-      </div>
-    </div>
-  </section>`;
+      </div>`
+});
 
 // Category cards (icon, name, one-line description, live guide count). Descriptions are placeholders.
 const ICON = {

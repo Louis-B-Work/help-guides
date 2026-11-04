@@ -1,5 +1,9 @@
 (() => {
-  const SUGGESTIONS = [
+  // A page can narrow Carla to one topic by setting window.CF247_AI_CONFIG before this script loads (the Am I Eligible page does):
+  //   suggestions: rolling questions · answers: [{ k: keywords, a: text, guides: slugs }] · guides: [{ t, u }] to pick related guides from
+  //   fallback / fallbackLinks: reply when nothing matches · others: { topic: { name, u } } where off-topic questions are sent
+  const CFG = window.CF247_AI_CONFIG || {};
+  const SUGGESTIONS = CFG.suggestions || [
     "Can I get car finance with bad credit?",
     "What's the difference between PCP and HP?",
     "How long does car finance approval take?",
@@ -14,9 +18,28 @@
   /* ---------- Responder (mock). Swap this one function for a real API call. ---------- */
   const tokens = (s) => s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 2);
 
+  const hits = (q, keys) => keys.reduce((n, k) => n + (q.includes(k) ? 1 : 0), 0);
+
+  // Narrowed to one topic: answer from the page's own answers, point other topics at their category, otherwise say what Carla can help with
+  function scopedAnswer(q) {
+    const best = CFG.answers.map((a) => ({ a, score: hits(q, a.k) })).filter((x) => x.score > 0).sort((x, y) => y.score - x.score)[0];
+    if (best) {
+      const guides = best.a.guides.map((slug) => CFG.guides.find((g) => g.u.endsWith("/" + slug))).filter(Boolean).slice(0, 4);
+      return { text: best.a.a, guides };
+    }
+    const other = (window.GUIDE_ANSWERS || []).filter((a) => CFG.others && CFG.others[a.topic])
+      .map((a) => ({ a, score: hits(q, a.k) })).filter((x) => x.score > 0).sort((x, y) => y.score - x.score)[0];
+    if (other) {
+      const o = CFG.others[other.a.topic];
+      return { text: "That one is covered in our " + o.name + " guides.", guides: [], links: [{ href: o.u, text: "Browse " + o.name }] };
+    }
+    return { text: CFG.fallback, guides: [], links: CFG.fallbackLinks, noMatch: true };
+  }
+
   async function answer(query) {
     await new Promise((r) => setTimeout(r, 700));
     const q = query.toLowerCase();
+    if (CFG.answers) return scopedAnswer(q);
     let best = null, bestScore = 0;
     for (const a of window.GUIDE_ANSWERS) {
       const score = a.k.reduce((n, k) => n + (q.includes(k) ? 1 : 0), 0);
@@ -125,6 +148,13 @@
       });
       p.append(h, ul);
     }
+    (state.links || []).forEach((l) => {
+      const a = document.createElement("a");
+      a.href = l.href;
+      a.className = "mt-3 mr-4 inline-block text-sm font-semibold text-primary hover:underline";
+      a.textContent = l.text + " →";
+      p.appendChild(a);
+    });
     if (state.noMatch) {
       const c = document.createElement("a");
       c.href = "https://www.carfinance247.co.uk/contact-us";

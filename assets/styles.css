@@ -269,3 +269,6 @@ html:not([data-design="redesign"]) {
   .cat-count { margin-top: .15rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cat-tile:hover, .cat-tile:focus-visible { transform: none; } }
+
+/* Am I Eligible page: four category cards across on desktop */
+@media (min-width: 1024px) { .cat-grid-4 > li { flex: 0 1 calc((100% - 3.75rem) / 4); } }
