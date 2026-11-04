@@ -35,7 +35,8 @@
       .map((x) => x.g);
     return {
       text: best ? best.a : "I couldn't find an exact match. Try rephrasing, or get in touch and our Manchester team will help.",
-      guides
+      guides,
+      noMatch: !best
     };
   }
   window.CF247_AI = { answer };
@@ -123,6 +124,13 @@
         ul.appendChild(li);
       });
       p.append(h, ul);
+    }
+    if (state.noMatch) {
+      const c = document.createElement("a");
+      c.href = "https://www.carfinance247.co.uk/contact-us";
+      c.className = "mt-4 inline-block rounded-md bg-teal px-4 py-2 text-sm font-bold text-dark-1 hover:brightness-95";
+      c.textContent = "Contact our team";
+      p.appendChild(c);
     }
     const foot = document.createElement("p");
     foot.className = "mt-3 text-xs text-gray-500";

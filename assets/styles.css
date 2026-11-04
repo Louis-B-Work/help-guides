@@ -238,7 +238,7 @@ html:not([data-design="redesign"]) {
 .carla-roll span { display: inline-block; animation: ghost-in .45s ease both; }
 .carla-roll span.out { animation: ghost-out .35s ease both; }
 @media (min-width: 768px) { .carla-title { min-height: 1.25em; } }
-.ai-badge { position: absolute; left: .75rem; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: .2rem; padding: .2rem .5rem; border-radius: 4px; background: #F5EEFE; color: #6905F2; font-size: .75rem; font-weight: 800; pointer-events: none; }
+.ai-badge { position: absolute; left: .5rem; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 8px; background: #F5EEFE; color: #6905F2; pointer-events: none; }
 .hero-topics { display: flex; gap: .5rem; justify-content: center; }
 .hero-topics > li { flex: none; }
 @media (max-width: 767px) { .hero-topics { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-bottom: .25rem; } .hero-topics::-webkit-scrollbar { display: none; } }
