@@ -3,6 +3,7 @@
 // with the v2 homepage (tools/ask-hero.js). Run from the project root:  node tools/build-category.js
 const fs = require("fs");
 const askHero = require("./ask-hero");
+const askDock = require("./ask-dock");
 
 const BASE = "https://www.carfinance247.co.uk";
 const IMG = (id, file, q = "?language_id=1") => `${BASE}/dA/${id}/asset/${file}${q}`;
@@ -206,7 +207,7 @@ const pick = (re, what) => { const m = index.match(re); if (!m) throw new Error(
 const header = pick(/<header[\s\S]*?<\/header>/, "header");
 const footer = pick(/<footer[\s\S]*?<\/footer>/, "footer");
 const sprite = pick(/<svg width="0" height="0"[\s\S]*?<\/svg>/, "svg sprite");
-const dock = pick(/<!-- Sticky AI dock[\s\S]*?(?=\n<script src="assets\/guides\.js">)/, "dock").replace("Ask our AI helper", "Ask Carla, our AI assistant");
+const dock = askDock({ label: "car finance eligibility" });
 let head = pick(/<head>[\s\S]*?<\/head>/, "head");
 
 const chev = `<svg class="inline-block w-3 h-3 ml-1 -mt-0.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg>`;

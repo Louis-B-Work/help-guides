@@ -3,6 +3,7 @@
 // popular cards (shown as Most Helpful) and the recent cards are taken from index.html, so run tools/build-home.js first.   Run from the project root:  node tools/build-v2.js
 const fs = require("fs");
 const askHero = require("./ask-hero");
+const askDock = require("./ask-dock");
 
 const index = fs.readFileSync("index.html", "utf8");
 const pick = (re, what) => { const m = index.match(re); if (!m) throw new Error("index.html: could not find " + what); return m[0]; };
@@ -15,7 +16,7 @@ const head = pick(/<head>[\s\S]*?<\/head>/, "head")
 const header = pick(/<header[\s\S]*?<\/header>/, "header");
 const footer = pick(/<footer[\s\S]*?<\/footer>/, "footer");
 const sprite = pick(/<svg width="0" height="0"[\s\S]*?<\/svg>/, "svg sprite");
-const dock = pick(/<!-- Sticky AI dock[\s\S]*?(?=<script src="assets\/guides\.js">)/, "AI dock").replace("Ask our AI helper", "Ask Carla, our AI assistant");
+const dock = askDock({ label: "car finance" });
 const videos = pick(/<section class="px-4 pb-12" aria-labelledby="video-h">[\s\S]*?<\/section>/, "video section")
   .replace('class="px-4 pb-12"', 'class="band-tint px-4 py-12"');
 const calcs = pick(/<section class="px-4 pb-14" aria-labelledby="calc-h">[\s\S]*?<\/section>/, "calculators section")
