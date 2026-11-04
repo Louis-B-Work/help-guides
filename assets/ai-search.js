@@ -81,7 +81,19 @@
   const show = (box, text) => {
     box.replaceChildren();
     const s = document.createElement("span");
-    s.textContent = text;
+    const prefix = box.dataset.aiPrefix;
+    if (prefix) {
+      // e.g. the dock's ghost text: "Ask Carla, our AI assistant: <rolling question>"
+      const b = document.createElement("b");
+      b.className = "ghost-prefix";
+      b.textContent = prefix;
+      const q = document.createElement("span");
+      q.className = "ghost-q";
+      q.textContent = ": " + text;
+      s.append(b, q);
+    } else {
+      s.textContent = text;
+    }
     box.appendChild(s);
   };
   const showGhost = (text) => {
