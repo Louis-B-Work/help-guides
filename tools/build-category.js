@@ -269,9 +269,9 @@ const otherCards = OTHERS.map(([name, icon, href, text, n]) => `        <li><a h
 const START = [
   ["Car Finance Explained", "Buying a car is one of the few major purchases you’ll make in your life, so it’s important to do it right. Learn more about car finance here.", PHOTOS.pcp, "/guide/finance-options"],
   ["How Car Finance Works", "Not sure how car finance works and what will be expected from you? Learn everything about the process and what you’ll be expected to do here.", PHOTOS.licence, "/guide/finance-options"]
-].map(([t, text, img, href]) => `        <article class="relative bg-cardbg">
-          <img src="${img}" alt="" loading="lazy" class="w-full aspect-[2/1] object-cover">
-          <div class="p-4 pb-6"><h3 class="font-bold"><a href="${BASE}${href}" class="hover:underline after:absolute after:inset-0">${esc(t)}</a></h3><p class="mt-2 text-sm">${esc(text)}</p></div>
+].map(([t, text, img, href]) => `        <article class="relative flex bg-cardbg hover:shadow-md transition-shadow">
+          <img src="${img}" alt="" loading="lazy" class="w-1/3 md:w-1/4 shrink-0 object-cover">
+          <div class="flex-1 min-w-0 p-4 md:p-5"><h3 class="font-bold"><a href="${BASE}${href}" class="hover:underline after:absolute after:inset-0">${esc(t)}</a></h3><p class="mt-1 text-sm max-md:line-clamp-3">${esc(text)}</p><span class="mt-2 inline-block text-sm font-semibold text-primary" aria-hidden="true">Explore Finance Options &rarr;</span></div>
         </article>`).join("\n");
 
 const body = `<body class="bg-white antialiased">
@@ -329,7 +329,7 @@ ${otherCards}
   <section class="px-4 py-12" aria-labelledby="start-h">
     <div class="max-w-4xl mx-auto">
       <h2 id="start-h" class="text-3xl font-bold text-center mb-6">Get Started with Car Finance</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 gap-4">
 ${START}
       </div>
     </div>
