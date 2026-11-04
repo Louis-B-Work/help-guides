@@ -286,4 +286,7 @@ html:not([data-design="redesign"]) {
 #ai-dock .ai-field input::placeholder { color: transparent; }
 #ai-dock .ai-field:focus-within input::placeholder { color: #6b7280; }
 @media (max-width: 479px) { #ai-dock .ai-ghost .ghost-q { display: none; } #ai-dock .ai-field .ai-ghost { right: 4.5rem; font-size: .9375rem; } }
-.ai-ghost .ghost-q { display: inline; text-overflow: clip; overflow: visible; animation: none; }
+.ai-ghost .ghost-line { flex: 1 1 auto; min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; animation: none; }
+.ai-ghost .ghost-q { display: inline-block; max-width: calc(100% - 4.75rem); overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; animation: ghost-in .45s ease both; }
+.ai-ghost .ghost-q.out { animation: ghost-out .35s ease both; }
+@media (prefers-reduced-motion: reduce) { .ai-ghost .ghost-q, .ai-ghost .ghost-q.out { animation: none; } }

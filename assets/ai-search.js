@@ -79,21 +79,32 @@
   const rolls = [...document.querySelectorAll("[data-ai-roll]")];
   const asSentence = (s) => s.charAt(0).toLowerCase() + s.slice(1);
   const show = (box, text) => {
-    box.replaceChildren();
-    const s = document.createElement("span");
     const prefix = box.dataset.aiPrefix;
     if (prefix) {
-      // e.g. the dock's ghost text: "Ask Carla, our AI assistant: <rolling question>"
-      const b = document.createElement("b");
-      b.className = "ghost-prefix";
-      b.textContent = prefix;
-      const q = document.createElement("span");
-      q.className = "ghost-q";
+      // e.g. the dock's ghost text: "Ask Carla" stays put and only the question after it rolls
+      let q = box.querySelector(".ghost-q");
+      if (!q) {
+        box.replaceChildren();
+        const line = document.createElement("span");
+        line.className = "ghost-line";
+        const b = document.createElement("b");
+        b.className = "ghost-prefix";
+        b.textContent = prefix;
+        q = document.createElement("span");
+        q.className = "ghost-q";
+        line.append(b, q);
+        box.appendChild(line);
+      }
+      q.classList.remove("out");
       q.textContent = ": " + text;
-      s.append(b, q);
-    } else {
-      s.textContent = text;
+      q.style.animation = "none";
+      void q.offsetWidth;
+      q.style.animation = "";
+      return;
     }
+    box.replaceChildren();
+    const s = document.createElement("span");
+    s.textContent = text;
     box.appendChild(s);
   };
   const showGhost = (text) => {
@@ -108,7 +119,7 @@
     const next = (idx + 1) % SUGGESTIONS.length;
     const swap = () => { idx = next; showGhost(SUGGESTIONS[idx]); };
     if (reduceMotion) return swap();
-    [...bars.map((b) => b.ghost), ...rolls].forEach((g) => g && g.firstElementChild && g.firstElementChild.classList.add("out"));
+    [...bars.map((b) => b.ghost), ...rolls].forEach((g) => { const t = g && (g.querySelector(".ghost-q") || g.firstElementChild); if (t) t.classList.add("out"); });
     setTimeout(swap, 340);
   }
   showGhost(SUGGESTIONS[0]);
