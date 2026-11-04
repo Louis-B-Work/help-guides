@@ -366,26 +366,33 @@ tailwind.config = { theme: { extend: {
 </header>
 
 <main>
-  <!-- Hero: title, Ask Carla search, all on the purple -->
-  <section class="hero-bg text-white pt-32 pb-20 px-4 text-center" aria-labelledby="page-title">
+  <!-- Hero: title, Ask Carla search and what goes with it, all on the purple -->
+  <section class="hero-bg hero-open text-white pt-32 pb-20 px-4 text-center" aria-labelledby="page-title">
+    <div class="hero-deco" aria-hidden="true"></div>
     <div class="max-w-3xl mx-auto">
-      <nav aria-label="Breadcrumb" class="text-sm mb-3"><a href="../" class="underline hover:no-underline">Help &amp; Advice</a> <span aria-hidden="true" class="mx-1">&rsaquo;</span> <span>Am I Eligible?</span></nav>
+      <nav aria-label="Breadcrumb" class="text-sm mb-3"><a href="../v2/" class="underline hover:no-underline">Help &amp; Advice</a> <span aria-hidden="true" class="mx-1">&rsaquo;</span> <span>Am I Eligible?</span></nav>
       <h1 id="page-title" class="text-4xl md:text-5xl font-bold leading-tight">Am I Eligible?</h1>
       <p class="mt-3 text-sm max-w-[26rem] mx-auto text-white/90">What lenders check, and how to improve your chances: from income and employment to age, address and credit.</p>
 
       <div id="hero-search" class="mt-20">
-        <h2 class="carla-title"><span class="sr-only">Ask Carla, our AI assistant, anything about car finance eligibility</span><span aria-hidden="true">Ask Carla <span class="carla-roll" data-ai-roll></span></span></h2>
-        <form data-ai-form role="search" aria-label="Ask Carla, our AI assistant" class="relative mt-3 text-left">
+        <h2 class="carla-title"><span class="sr-only">Ask Carla, our AI assistant, anything about car finance eligibility</span><span aria-hidden="true">Ask Carla</span></h2>
+        <form data-ai-form data-ai-empty="focus" role="search" aria-label="Ask Carla, our AI assistant" class="relative mt-3 text-left">
           <div class="ai-field bg-white rounded-lg shadow-lg flex items-center">
             <span class="ai-badge" aria-hidden="true"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/></svg></span>
-            <input data-ai-input type="text" autocomplete="off" placeholder="Type your question…" aria-label="Ask Carla anything about car finance eligibility" class="w-full bg-transparent text-dark-1 placeholder:text-gray-500 py-4 pl-[4rem] pr-28 rounded-lg outline-none focus:ring-4 focus:ring-teal/50 text-base">
-            <button type="submit" class="absolute right-2 h-10 px-4 rounded-md bg-primary text-white font-bold text-sm hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-teal/50">Ask Carla</button>
+            <input data-ai-input type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-suggest" aria-autocomplete="list" placeholder="Type your question…" aria-label="Ask Carla anything about car finance eligibility" class="w-full bg-transparent text-dark-1 py-4 pl-[4rem] pr-20 sm:pr-28 rounded-lg outline-none focus:ring-4 focus:ring-teal/50 text-base">
+            <div class="ai-ghost" data-ai-ghost aria-hidden="true"></div>
+            <button type="submit" class="absolute right-2 h-10 px-4 rounded-md bg-primary text-white font-bold text-sm hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-teal/50" aria-label="Ask Carla"><span class="max-sm:hidden">Ask Carla</span><span class="sm:hidden">Ask</span></button>
+            <ul id="hero-suggest" class="ai-suggest" role="listbox" aria-label="Suggested questions" data-ai-suggest hidden></ul>
           </div>
           <p class="mt-3 text-sm text-center text-white">Carla, our AI assistant, can help you work out whether you&rsquo;re likely to be accepted and what lenders look for.</p>
           <div data-ai-panel hidden class="ai-panel mt-3 bg-white text-dark-1 rounded-2xl shadow-xl p-5" role="region" aria-live="polite" aria-label="Carla's answer"></div>
         </form>
       </div>
 
+      <div class="mt-8">
+        <p class="text-sm text-white/90">Ready to find out for yourself?</p>
+        <a href="https://apply.carfinance247.co.uk/" class="inline-block mt-3 bg-teal text-dark-1 font-bold rounded-md px-6 py-3 hover:brightness-95">Check my eligibility<svg class="inline-block w-3 h-3 ml-1 -mt-0.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></a>
+      </div>
     </div>
   </section>
 
@@ -396,9 +403,9 @@ tailwind.config = { theme: { extend: {
       <p class="mt-2 text-gray-700">Pick a topic to jump to its guides.</p>
       <ul class="cat-grid cat-grid-4">
         <li><a href="#application" class="cat-tile"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v12a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h5"/></svg><div class="cat-body"><h3 class="cat-name">Application process</h3><p class="cat-desc">What lenders check, the documents you need and how long approval takes.</p><span class="cat-count">10 guides &darr;</span></div></a></li>
-        <li><a href="#employment" class="cat-tile"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg><div class="cat-body"><h3 class="cat-name">Your employment</h3><p class="cat-desc">Self-employed, part-time, a new job, agency work or no job at the moment.</p><span class="cat-count">5 guides &darr;</span></div></a></li>
-        <li><a href="#personal" class="cat-tile"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><div class="cat-body"><h3 class="cat-name">Personal circumstances</h3><p class="cat-desc">Age, credit history and where you live: students, young drivers, CCJs and recent moves.</p><span class="cat-count">9 guides &darr;</span></div></a></li>
-        <li><a href="#benefits" class="cat-tile"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 9.5C8 19 5 15.5 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div class="cat-body"><h3 class="cat-name">Benefits and professions</h3><p class="cat-desc">Benefits, disability and carers, plus teachers, NHS staff, key workers and the armed forces.</p><span class="cat-count">12 guides &darr;</span></div></a></li>
+        <li><a href="#employment" class="cat-tile"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg><div class="cat-body"><h3 class="cat-name">Employment status</h3><p class="cat-desc">Self-employed, part-time, a new job, agency work or between jobs.</p><span class="cat-count">5 guides &darr;</span></div></a></li>
+        <li><a href="#profession" class="cat-tile"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 9.5C8 19 5 15.5 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div class="cat-body"><h3 class="cat-name">Your job or profession</h3><p class="cat-desc">Teachers, NHS staff, key workers, emergency services, the armed forces and more.</p><span class="cat-count">8 guides &darr;</span></div></a></li>
+        <li><a href="#personal" class="cat-tile"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><div class="cat-body"><h3 class="cat-name">Personal circumstances</h3><p class="cat-desc">Benefits, disability and carers, plus age, credit history and where you live.</p><span class="cat-count">13 guides &darr;</span></div></a></li>
       </ul>
     </div>
   </section>
@@ -522,7 +529,7 @@ tailwind.config = { theme: { extend: {
         </ul>
       </section>
       <section id="employment" aria-labelledby="employment-h" class="scroll-mt-6">
-        <h3 id="employment-h" class="flex items-center gap-3 text-2xl font-bold"><svg class="w-8 h-8 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>Your employment <span class="text-base font-semibold text-gray-600">(5)</span></h3>
+        <h3 id="employment-h" class="flex items-center gap-3 text-2xl font-bold"><svg class="w-8 h-8 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>Employment status <span class="text-base font-semibold text-gray-600">(5)</span></h3>
         <ul class="mt-3 md:columns-2 md:gap-x-10">
           <li class="break-inside-avoid border-b border-gray-200">
             <a href="https://www.carfinance247.co.uk/guide/can-i-get-car-finance-if-i-m-self-employed" class="flex items-center gap-4 py-3 hover:bg-tint/60">
@@ -556,9 +563,86 @@ tailwind.config = { theme: { extend: {
           </li>
         </ul>
       </section>
-      <section id="personal" aria-labelledby="personal-h" class="scroll-mt-6">
-        <h3 id="personal-h" class="flex items-center gap-3 text-2xl font-bold"><svg class="w-8 h-8 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>Personal circumstances <span class="text-base font-semibold text-gray-600">(9)</span></h3>
+      <section id="profession" aria-labelledby="profession-h" class="scroll-mt-6">
+        <h3 id="profession-h" class="flex items-center gap-3 text-2xl font-bold"><svg class="w-8 h-8 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 9.5C8 19 5 15.5 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Your job or profession <span class="text-base font-semibold text-gray-600">(8)</span></h3>
         <ul class="mt-3 md:columns-2 md:gap-x-10">
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-teachers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Teachers</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-nhs-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for NHS Workers</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-key-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Key Workers</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-emergency-service-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Emergency Service Workers</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-public-sector-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Public Sector Workers</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-council-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Council Workers</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-charity-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Charity Workers</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-armed-forces" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Armed Forces</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section id="personal" aria-labelledby="personal-h" class="scroll-mt-6">
+        <h3 id="personal-h" class="flex items-center gap-3 text-2xl font-bold"><svg class="w-8 h-8 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>Personal circumstances <span class="text-base font-semibold text-gray-600">(13)</span></h3>
+        <ul class="mt-3 md:columns-2 md:gap-x-10">
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-on-benefits" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance on Benefits</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/car-finance-with-a-disability" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance with a Disability</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/can-i-get-car-finance-on-a-carer-s-allowance" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Can I Get Car Finance on a Carer's Allowance?</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="break-inside-avoid border-b border-gray-200">
+            <a href="https://www.carfinance247.co.uk/guide/can-i-get-car-finance-as-a-housewife-or-stay-at-home-parent" class="flex items-center gap-4 py-3 hover:bg-tint/60">
+              <span class="flex-1 min-w-0 font-semibold text-gray-900">Can I Get Car Finance as a Housewife or Stay-at-Home Parent?</span>
+              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
           <li class="break-inside-avoid border-b border-gray-200">
             <a href="https://www.carfinance247.co.uk/guide/car-finance-for-students" class="flex items-center gap-4 py-3 hover:bg-tint/60">
               <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Students</span>
@@ -610,83 +694,6 @@ tailwind.config = { theme: { extend: {
           <li class="break-inside-avoid border-b border-gray-200">
             <a href="https://www.carfinance247.co.uk/guide/can-i-get-car-finance-in-northern-ireland" class="flex items-center gap-4 py-3 hover:bg-tint/60">
               <span class="flex-1 min-w-0 font-semibold text-gray-900">Can I Get Car Finance in Northern Ireland?</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <section id="benefits" aria-labelledby="benefits-h" class="scroll-mt-6">
-        <h3 id="benefits-h" class="flex items-center gap-3 text-2xl font-bold"><svg class="w-8 h-8 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 9.5C8 19 5 15.5 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Benefits and professions <span class="text-base font-semibold text-gray-600">(12)</span></h3>
-        <ul class="mt-3 md:columns-2 md:gap-x-10">
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-teachers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Teachers</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-nhs-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for NHS Workers</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-key-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Key Workers</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-emergency-service-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Emergency Service Workers</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-public-sector-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Public Sector Workers</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-council-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Council Workers</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-charity-workers" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Charity Workers</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-for-armed-forces" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance for Armed Forces</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-on-benefits" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance on Benefits</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/car-finance-with-a-disability" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Car Finance with a Disability</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/can-i-get-car-finance-on-a-carer-s-allowance" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Can I Get Car Finance on a Carer's Allowance?</span>
-              <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="break-inside-avoid border-b border-gray-200">
-            <a href="https://www.carfinance247.co.uk/guide/can-i-get-car-finance-as-a-housewife-or-stay-at-home-parent" class="flex items-center gap-4 py-3 hover:bg-tint/60">
-              <span class="flex-1 min-w-0 font-semibold text-gray-900">Can I Get Car Finance as a Housewife or Stay-at-Home Parent?</span>
               <span class="text-primary text-xl" aria-hidden="true">&rarr;</span>
             </a>
           </li>
@@ -793,20 +800,21 @@ tailwind.config = { theme: { extend: {
 <!-- Sticky Ask Carla dock: fades in when the hero search leaves the viewport -->
 <div id="ai-dock" aria-hidden="true">
   <div class="max-w-3xl mx-auto">
-    <form data-ai-form role="search" aria-label="Ask Carla, our AI assistant" class="relative">
+    <form data-ai-form data-ai-empty="focus" role="search" aria-label="Ask Carla, our AI assistant" class="relative">
       <div data-ai-panel hidden class="ai-panel mb-3 bg-white text-dark-1 rounded-2xl shadow-2xl border border-gray-200 p-5" role="region" aria-live="polite" aria-label="Carla's answer"></div>
       <div class="ai-field bg-white rounded-lg shadow-2xl border border-gray-200 flex items-center">
         <span class="ai-badge" aria-hidden="true"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/></svg></span>
-        <input data-ai-input type="text" autocomplete="off" tabindex="-1" placeholder="Type your question…" aria-label="Ask Carla anything about car finance eligibility" class="w-full bg-transparent text-dark-1 py-4 pl-[4rem] pr-24 sm:pr-32 rounded-lg outline-none focus:ring-4 focus:ring-teal/50 text-base">
+        <input data-ai-input type="text" autocomplete="off" tabindex="-1" role="combobox" aria-expanded="false" aria-controls="dock-suggest" aria-autocomplete="list" placeholder="Type your question…" aria-label="Ask Carla anything about car finance eligibility" class="w-full bg-transparent text-dark-1 py-4 pl-[4rem] pr-24 sm:pr-32 rounded-lg outline-none focus:ring-4 focus:ring-teal/50 text-base">
         <div class="ai-ghost" data-ai-ghost data-ai-prefix="Ask Carla" aria-hidden="true"></div>
         <button type="submit" tabindex="-1" class="ask-btn absolute right-2 h-10 px-4 rounded-md font-bold text-sm focus:outline-none focus:ring-4 focus:ring-teal/50" aria-label="Ask Carla"><span class="max-sm:hidden">Ask Carla</span><span class="sm:hidden">Ask</span></button>
+        <ul id="dock-suggest" class="ai-suggest ai-suggest-up" role="listbox" aria-label="Suggested questions" data-ai-suggest data-ai-suggest-max="3" hidden></ul>
       </div>
     </form>
   </div>
 </div>
 
 
-<script>window.CF247_AI_CONFIG = {"suggestions":["Can I get car finance if I'm self-employed?","Can I get car finance on benefits?","What do lenders look for?","Can I get car finance with a new job?","How much deposit do I need?","Can I get car finance with a CCJ?","At what age can I get car finance?","Can I get car finance if I've recently moved?"],"answers":[{"k":["self-employed","self employed","freelance","contractor","sole trader"],"a":"Yes, being self-employed doesn't rule you out. Lenders usually look at your income over a longer period, so proof such as tax returns or bank statements helps.","guides":["can-i-get-car-finance-if-i-m-self-employed","can-you-get-car-finance-without-proof-of-income","what-documents-do-i-need-for-car-finance"]},{"k":["benefit","universal credit","pip","disability","disabled","carer"],"a":"Some benefits can count towards affordability. Which ones, and how much, depends on the lender, so check the guide that matches your situation.","guides":["car-finance-on-benefits","car-finance-with-a-disability","can-i-get-car-finance-on-a-carer-s-allowance"]},{"k":["lenders look","look for","what decides","chances","hard to get","eligib","accepted","approve"],"a":"Lenders check your income and affordability, your credit history, how stable your job and address are, and your ID. No single thing decides it.","guides":["what-do-lenders-look-for-when-approving-car-finance","is-it-hard-to-get-accepted-for-car-finance","a-complete-guide-to-car-finance-checks-in-the-uk"]},{"k":["how long","how quickly","approval time","decision"],"a":"A decision can take minutes once your details are checked, but it can take longer if the lender needs documents from you.","guides":["how-long-does-it-take-for-car-finance-to-be-approved","what-documents-do-i-need-for-car-finance"]},{"k":["new job","probation","part time","part-time","agency","zero hours","unemployed","no job","not working"],"a":"A new, part-time or agency job can still work. Lenders look at how reliable your income is, so what you earn and how long you've been earning it both matter.","guides":["can-i-get-car-finance-with-a-new-job","can-you-get-car-finance-if-you-work-part-time","can-you-get-car-finance-as-an-agency-worker","can-i-get-car-finance-if-i-m-unemployed"]},{"k":["deposit"],"a":"A deposit isn't always needed, but putting some down can lower your monthly cost and improve your chances.","guides":["how-much-deposit-do-i-need-for-car-finance","what-do-lenders-look-for-when-approving-car-finance"]},{"k":["document","licence","license","proof","bank account","payslip"],"a":"You'll usually need ID, proof of address and proof of income, and a driving licence for most applications. The guides below cover what's needed in each case.","guides":["what-documents-do-i-need-for-car-finance","do-i-need-a-driving-licence-to-get-car-finance","can-you-get-car-finance-without-proof-of-income","car-finance-without-a-bank-account"]},{"k":["ccj","bankrupt","refused","declined","rejected","turned down","credit history","bad credit","poor credit","default"],"a":"Past credit problems make approval harder, but they don't always rule it out. Lenders look at how recent they are and how your finances look now.","guides":["refused-car-finance","car-finance-with-a-ccj","bankruptcy-and-car-finance-explained"]},{"k":["what age","how old","young driver","student","18 year","under 21","too young"],"a":"You need to be 18 or over. Younger drivers and students can still be accepted, though income and credit history count for more.","guides":["at-what-age-can-you-get-car-finance","car-finance-for-young-drivers","car-finance-for-students"]},{"k":["moved","address","northern ireland","3 years","three years"],"a":"A short address history isn't an automatic no. Lenders check where you've lived, so recent moves can be explained and supported.","guides":["can-i-get-car-finance-if-i-ve-recently-moved","can-you-get-car-finance-without-3-years-address-history","can-i-get-car-finance-in-northern-ireland"]},{"k":["negative equity"],"a":"Negative equity means you owe more on your current car than it is worth. It can still be possible to move to a new car, with the gap affecting the cost.","guides":["understanding-negative-equity-car-finance"]},{"k":["housewife","stay at home","stay-at-home","homemaker"],"a":"Lenders look at household income and affordability, so being a stay-at-home parent doesn't have to stop you applying.","guides":["can-i-get-car-finance-as-a-housewife-or-stay-at-home-parent"]},{"k":["nhs","teacher","key worker","armed forces","emergency","council","charity","public sector","nurse"],"a":"There are guides for specific professions, covering how lenders view your job and what to have ready.","guides":["car-finance-for-nhs-workers","car-finance-for-teachers","car-finance-for-key-workers","car-finance-for-armed-forces"]}],"guides":[{"t":"Is It Hard to Get Accepted for Car Finance?","u":"https://www.carfinance247.co.uk/guide/is-it-hard-to-get-accepted-for-car-finance"},{"t":"What Do Lenders Look for When Approving Car Finance?","u":"https://www.carfinance247.co.uk/guide/what-do-lenders-look-for-when-approving-car-finance"},{"t":"How Long Does It Take for Car Finance to Be Approved?","u":"https://www.carfinance247.co.uk/guide/how-long-does-it-take-for-car-finance-to-be-approved"},{"t":"What Documents Do I Need for Car Finance?","u":"https://www.carfinance247.co.uk/guide/what-documents-do-i-need-for-car-finance"},{"t":"How Much Deposit Do I Need for Car Finance?","u":"https://www.carfinance247.co.uk/guide/how-much-deposit-do-i-need-for-car-finance"},{"t":"A Complete Guide to Car Finance Checks in the UK","u":"https://www.carfinance247.co.uk/guide/a-complete-guide-to-car-finance-checks-in-the-uk"},{"t":"Do I Need a Driving Licence to Get Car Finance?","u":"https://www.carfinance247.co.uk/guide/do-i-need-a-driving-licence-to-get-car-finance"},{"t":"Can You Get Car Finance Without Proof of Income?","u":"https://www.carfinance247.co.uk/guide/can-you-get-car-finance-without-proof-of-income"},{"t":"Car Finance Without a Bank Account","u":"https://www.carfinance247.co.uk/guide/car-finance-without-a-bank-account"},{"t":"Understanding Negative Equity Car Finance","u":"https://www.carfinance247.co.uk/guide/understanding-negative-equity-car-finance"},{"t":"Can I Get Car Finance If I'm Self-Employed?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-if-i-m-self-employed"},{"t":"Can I Get Car Finance with a New Job?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-with-a-new-job"},{"t":"Can I Get Car Finance If I'm Unemployed?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-if-i-m-unemployed"},{"t":"Can You Get Car Finance If You Work Part-Time?","u":"https://www.carfinance247.co.uk/guide/can-you-get-car-finance-if-you-work-part-time"},{"t":"Can You Get Car Finance as an Agency Worker?","u":"https://www.carfinance247.co.uk/guide/can-you-get-car-finance-as-an-agency-worker"},{"t":"Car Finance for Teachers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-teachers"},{"t":"Car Finance for NHS Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-nhs-workers"},{"t":"Car Finance for Key Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-key-workers"},{"t":"Car Finance for Emergency Service Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-emergency-service-workers"},{"t":"Car Finance for Public Sector Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-public-sector-workers"},{"t":"Car Finance for Council Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-council-workers"},{"t":"Car Finance for Charity Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-charity-workers"},{"t":"Car Finance for Armed Forces","u":"https://www.carfinance247.co.uk/guide/car-finance-for-armed-forces"},{"t":"Car Finance on Benefits","u":"https://www.carfinance247.co.uk/guide/car-finance-on-benefits"},{"t":"Car Finance with a Disability","u":"https://www.carfinance247.co.uk/guide/car-finance-with-a-disability"},{"t":"Can I Get Car Finance on a Carer's Allowance?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-on-a-carer-s-allowance"},{"t":"Can I Get Car Finance as a Housewife or Stay-at-Home Parent?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-as-a-housewife-or-stay-at-home-parent"},{"t":"Car Finance for Students","u":"https://www.carfinance247.co.uk/guide/car-finance-for-students"},{"t":"Car Finance for Young Drivers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-young-drivers"},{"t":"At What Age Can You Get Car Finance?","u":"https://www.carfinance247.co.uk/guide/at-what-age-can-you-get-car-finance"},{"t":"Refused Car Finance","u":"https://www.carfinance247.co.uk/guide/refused-car-finance"},{"t":"Car Finance with a CCJ","u":"https://www.carfinance247.co.uk/guide/car-finance-with-a-ccj"},{"t":"Bankruptcy and Car Finance Explained","u":"https://www.carfinance247.co.uk/guide/bankruptcy-and-car-finance-explained"},{"t":"Can You Get Car Finance Without 3 Years Address History?","u":"https://www.carfinance247.co.uk/guide/can-you-get-car-finance-without-3-years-address-history"},{"t":"Can I Get Car Finance If I’ve Recently Moved?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-if-i-ve-recently-moved"},{"t":"Can I Get Car Finance in Northern Ireland?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-in-northern-ireland"}],"fallback":"I can help with questions about whether you'll be accepted for car finance. Try asking about income, employment, age, benefits or credit history.","fallbackLinks":[{"href":"https://www.carfinance247.co.uk/guides","text":"Browse all guides"}],"others":{"credit":{"name":"My Credit","u":"https://www.carfinance247.co.uk/guide/my-credit"},"comparing":{"name":"Finance Options","u":"https://www.carfinance247.co.uk/guide/finance-options"},"existing":{"name":"Looking to Upgrade","u":"https://www.carfinance247.co.uk/guide/looking-to-upgrade"},"choosing":{"name":"Choosing a Vehicle","u":"https://www.carfinance247.co.uk/guide/choosing-a-vehicle"}}};</script>
+<script>window.CF247_AI_CONFIG = {"suggestions":["Can I get car finance if I'm self-employed?","Can I get car finance on benefits?","What do lenders look for?","Can I get car finance with a new job?","How much deposit do I need?","Can I get car finance with a CCJ?","At what age can I get car finance?","Can I get car finance if I've recently moved?"],"answers":[{"k":["self-employed","self employed","freelance","contractor","sole trader"],"a":"Yes, being self-employed doesn't rule you out. Lenders usually look at your income over a longer period, so proof such as tax returns or bank statements helps.","guides":["can-i-get-car-finance-if-i-m-self-employed","can-you-get-car-finance-without-proof-of-income","what-documents-do-i-need-for-car-finance"]},{"k":["benefit","universal credit","pip","disability","disabled","carer"],"a":"Some benefits can count towards affordability. Which ones, and how much, depends on the lender, so check the guide that matches your situation.","guides":["car-finance-on-benefits","car-finance-with-a-disability","can-i-get-car-finance-on-a-carer-s-allowance"]},{"k":["lenders look","look for","what decides","chances","hard to get","eligib","accepted","approve"],"a":"Lenders check your income and affordability, your credit history, how stable your job and address are, and your ID. No single thing decides it.","guides":["what-do-lenders-look-for-when-approving-car-finance","is-it-hard-to-get-accepted-for-car-finance","a-complete-guide-to-car-finance-checks-in-the-uk"]},{"k":["how long","how quickly","approval time","decision"],"a":"A decision can take minutes once your details are checked, but it can take longer if the lender needs documents from you.","guides":["how-long-does-it-take-for-car-finance-to-be-approved","what-documents-do-i-need-for-car-finance"]},{"k":["new job","probation","part time","part-time","agency","zero hours","unemployed","no job","not working"],"a":"A new, part-time or agency job can still work. Lenders look at how reliable your income is, so what you earn and how long you've been earning it both matter.","guides":["can-i-get-car-finance-with-a-new-job","can-you-get-car-finance-if-you-work-part-time","can-you-get-car-finance-as-an-agency-worker","can-i-get-car-finance-if-i-m-unemployed"]},{"k":["deposit"],"a":"A deposit isn't always needed, but putting some down can lower your monthly cost and improve your chances.","guides":["how-much-deposit-do-i-need-for-car-finance","what-do-lenders-look-for-when-approving-car-finance"]},{"k":["document","licence","license","proof","bank account","payslip"],"a":"You'll usually need ID, proof of address and proof of income, and a driving licence for most applications. The guides below cover what's needed in each case.","guides":["what-documents-do-i-need-for-car-finance","do-i-need-a-driving-licence-to-get-car-finance","can-you-get-car-finance-without-proof-of-income","car-finance-without-a-bank-account"]},{"k":["ccj","bankrupt","refused","declined","rejected","turned down","credit history","bad credit","poor credit","default"],"a":"Past credit problems make approval harder, but they don't always rule it out. Lenders look at how recent they are and how your finances look now.","guides":["refused-car-finance","car-finance-with-a-ccj","bankruptcy-and-car-finance-explained"]},{"k":["what age","how old","young driver","student","18 year","under 21","too young"],"a":"You need to be 18 or over. Younger drivers and students can still be accepted, though income and credit history count for more.","guides":["at-what-age-can-you-get-car-finance","car-finance-for-young-drivers","car-finance-for-students"]},{"k":["moved","address","northern ireland","3 years","three years"],"a":"A short address history isn't an automatic no. Lenders check where you've lived, so recent moves can be explained and supported.","guides":["can-i-get-car-finance-if-i-ve-recently-moved","can-you-get-car-finance-without-3-years-address-history","can-i-get-car-finance-in-northern-ireland"]},{"k":["negative equity"],"a":"Negative equity means you owe more on your current car than it is worth. It can still be possible to move to a new car, with the gap affecting the cost.","guides":["understanding-negative-equity-car-finance"]},{"k":["housewife","stay at home","stay-at-home","homemaker"],"a":"Lenders look at household income and affordability, so being a stay-at-home parent doesn't have to stop you applying.","guides":["can-i-get-car-finance-as-a-housewife-or-stay-at-home-parent"]},{"k":["nhs","teacher","key worker","armed forces","emergency","council","charity","public sector","nurse"],"a":"There are guides for specific professions, covering how lenders view your job and what to have ready.","guides":["car-finance-for-nhs-workers","car-finance-for-teachers","car-finance-for-key-workers","car-finance-for-armed-forces"]}],"questions":["Can I get car finance if I'm self-employed?","Can I get car finance on benefits?","What do lenders look for?","Can I get car finance with a new job?","How much deposit do I need?","Can I get car finance with a CCJ?","At what age can I get car finance?","Can I get car finance if I've recently moved?","Can I get car finance if I'm unemployed?","Can I get car finance as a student?","Do I need a driving licence to get car finance?","What documents do I need for car finance?","Can I get car finance without proof of income?","Can I get car finance with a part-time job?","Can I get car finance as an agency worker?","Can I get car finance with a disability?","What is negative equity?","Can I get car finance as a teacher?","Can I get car finance in Northern Ireland?","How long does car finance approval take?"],"guides":[{"t":"Is It Hard to Get Accepted for Car Finance?","u":"https://www.carfinance247.co.uk/guide/is-it-hard-to-get-accepted-for-car-finance"},{"t":"What Do Lenders Look for When Approving Car Finance?","u":"https://www.carfinance247.co.uk/guide/what-do-lenders-look-for-when-approving-car-finance"},{"t":"How Long Does It Take for Car Finance to Be Approved?","u":"https://www.carfinance247.co.uk/guide/how-long-does-it-take-for-car-finance-to-be-approved"},{"t":"What Documents Do I Need for Car Finance?","u":"https://www.carfinance247.co.uk/guide/what-documents-do-i-need-for-car-finance"},{"t":"How Much Deposit Do I Need for Car Finance?","u":"https://www.carfinance247.co.uk/guide/how-much-deposit-do-i-need-for-car-finance"},{"t":"A Complete Guide to Car Finance Checks in the UK","u":"https://www.carfinance247.co.uk/guide/a-complete-guide-to-car-finance-checks-in-the-uk"},{"t":"Do I Need a Driving Licence to Get Car Finance?","u":"https://www.carfinance247.co.uk/guide/do-i-need-a-driving-licence-to-get-car-finance"},{"t":"Can You Get Car Finance Without Proof of Income?","u":"https://www.carfinance247.co.uk/guide/can-you-get-car-finance-without-proof-of-income"},{"t":"Car Finance Without a Bank Account","u":"https://www.carfinance247.co.uk/guide/car-finance-without-a-bank-account"},{"t":"Understanding Negative Equity Car Finance","u":"https://www.carfinance247.co.uk/guide/understanding-negative-equity-car-finance"},{"t":"Can I Get Car Finance If I'm Self-Employed?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-if-i-m-self-employed"},{"t":"Can I Get Car Finance with a New Job?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-with-a-new-job"},{"t":"Can I Get Car Finance If I'm Unemployed?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-if-i-m-unemployed"},{"t":"Can You Get Car Finance If You Work Part-Time?","u":"https://www.carfinance247.co.uk/guide/can-you-get-car-finance-if-you-work-part-time"},{"t":"Can You Get Car Finance as an Agency Worker?","u":"https://www.carfinance247.co.uk/guide/can-you-get-car-finance-as-an-agency-worker"},{"t":"Car Finance for Teachers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-teachers"},{"t":"Car Finance for NHS Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-nhs-workers"},{"t":"Car Finance for Key Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-key-workers"},{"t":"Car Finance for Emergency Service Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-emergency-service-workers"},{"t":"Car Finance for Public Sector Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-public-sector-workers"},{"t":"Car Finance for Council Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-council-workers"},{"t":"Car Finance for Charity Workers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-charity-workers"},{"t":"Car Finance for Armed Forces","u":"https://www.carfinance247.co.uk/guide/car-finance-for-armed-forces"},{"t":"Car Finance on Benefits","u":"https://www.carfinance247.co.uk/guide/car-finance-on-benefits"},{"t":"Car Finance with a Disability","u":"https://www.carfinance247.co.uk/guide/car-finance-with-a-disability"},{"t":"Can I Get Car Finance on a Carer's Allowance?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-on-a-carer-s-allowance"},{"t":"Can I Get Car Finance as a Housewife or Stay-at-Home Parent?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-as-a-housewife-or-stay-at-home-parent"},{"t":"Car Finance for Students","u":"https://www.carfinance247.co.uk/guide/car-finance-for-students"},{"t":"Car Finance for Young Drivers","u":"https://www.carfinance247.co.uk/guide/car-finance-for-young-drivers"},{"t":"At What Age Can You Get Car Finance?","u":"https://www.carfinance247.co.uk/guide/at-what-age-can-you-get-car-finance"},{"t":"Refused Car Finance","u":"https://www.carfinance247.co.uk/guide/refused-car-finance"},{"t":"Car Finance with a CCJ","u":"https://www.carfinance247.co.uk/guide/car-finance-with-a-ccj"},{"t":"Bankruptcy and Car Finance Explained","u":"https://www.carfinance247.co.uk/guide/bankruptcy-and-car-finance-explained"},{"t":"Can You Get Car Finance Without 3 Years Address History?","u":"https://www.carfinance247.co.uk/guide/can-you-get-car-finance-without-3-years-address-history"},{"t":"Can I Get Car Finance If I’ve Recently Moved?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-if-i-ve-recently-moved"},{"t":"Can I Get Car Finance in Northern Ireland?","u":"https://www.carfinance247.co.uk/guide/can-i-get-car-finance-in-northern-ireland"}],"fallback":"I can help with questions about whether you'll be accepted for car finance. Try asking about income, employment, age, benefits or credit history.","fallbackLinks":[{"href":"https://www.carfinance247.co.uk/guides","text":"Browse all guides"}],"checkLink":{"href":"https://apply.carfinance247.co.uk/","text":"Check my eligibility"},"others":{"credit":{"name":"My Credit","u":"https://www.carfinance247.co.uk/guide/my-credit"},"comparing":{"name":"Finance Options","u":"https://www.carfinance247.co.uk/guide/finance-options"},"existing":{"name":"Looking to Upgrade","u":"https://www.carfinance247.co.uk/guide/looking-to-upgrade"},"choosing":{"name":"Choosing a Vehicle","u":"https://www.carfinance247.co.uk/guide/choosing-a-vehicle"}}};</script>
 <script src="../assets/guides.js"></script>
 <script src="../assets/ai-search.js"></script>
 <script src="../assets/page.js"></script>

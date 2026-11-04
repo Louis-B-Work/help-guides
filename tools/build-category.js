@@ -86,16 +86,17 @@ const GUIDES = [
   G("can-i-get-car-finance-if-i-ve-recently-moved", "Can I get car finance if I’ve recently moved?", "Address"),
   G("can-i-get-car-finance-in-northern-ireland", "Can I get car finance in Northern Ireland?", "Address")
 ];
-// The four topic groups the guides are listed under. Guides about a profession sit with benefits.
+// The four topic groups the guides are listed under. How you are employed (self-employed, new job...) is kept apart from what you do
+// (teacher, NHS worker...), so someone looking for their profession finds it in one obvious place.
 const PROFESSIONS = new Set(["car-finance-for-teachers", "car-finance-for-nhs-workers", "car-finance-for-key-workers", "car-finance-for-emergency-service-workers",
   "car-finance-for-public-sector-workers", "car-finance-for-council-workers", "car-finance-for-charity-workers", "car-finance-for-armed-forces"]);
 const GROUPS = [
   { id: "application", name: "Application process", icon: "doc", text: "What lenders check, the documents you need and how long approval takes." },
-  { id: "employment", name: "Your employment", icon: "briefcase", text: "Self-employed, part-time, a new job, agency work or no job at the moment." },
-  { id: "personal", name: "Personal circumstances", icon: "person", text: "Age, credit history and where you live: students, young drivers, CCJs and recent moves." },
-  { id: "benefits", name: "Benefits and professions", icon: "badge", text: "Benefits, disability and carers, plus teachers, NHS staff, key workers and the armed forces." }
+  { id: "employment", name: "Employment status", icon: "briefcase", text: "Self-employed, part-time, a new job, agency work or between jobs." },
+  { id: "profession", name: "Your job or profession", icon: "badge", text: "Teachers, NHS staff, key workers, emergency services, the armed forces and more." },
+  { id: "personal", name: "Personal circumstances", icon: "person", text: "Benefits, disability and carers, plus age, credit history and where you live." }
 ];
-const groupOf = (g) => PROFESSIONS.has(g.slug) || g.tag === "Benefits" ? GROUPS[3] : g.tag === "Application" ? GROUPS[0] : g.tag === "Employment" ? GROUPS[1] : GROUPS[2];
+const groupOf = (g) => PROFESSIONS.has(g.slug) ? GROUPS[2] : g.tag === "Application" ? GROUPS[0] : g.tag === "Employment" ? GROUPS[1] : GROUPS[3];
 GUIDES.forEach((g) => { g.group = groupOf(g); });
 GROUPS.forEach((gr) => { gr.guides = GUIDES.filter((g) => g.group === gr); });
 const bySlug = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
@@ -136,6 +137,7 @@ const svg = (name, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" 
 
 // ---- Ask Carla, narrowed to eligibility (read by assets/ai-search.js). Placeholder answers until the real assistant is connected. ----
 const liveUrl = (g) => `${BASE}/guide/${g.slug}`;
+const APPLY_URL = "https://apply.carfinance247.co.uk/";
 const ANSWERS = [
   { k: ["self-employed", "self employed", "freelance", "contractor", "sole trader"],
     a: "Yes, being self-employed doesn't rule you out. Lenders usually look at your income over a longer period, so proof such as tax returns or bank statements helps.",
@@ -189,9 +191,16 @@ const AI_CONFIG = {
     "Can I get car finance if I've recently moved?"
   ],
   answers: ANSWERS,
+  questions: [
+    ...["Can I get car finance if I'm self-employed?", "Can I get car finance on benefits?", "What do lenders look for?", "Can I get car finance with a new job?", "How much deposit do I need?", "Can I get car finance with a CCJ?", "At what age can I get car finance?", "Can I get car finance if I've recently moved?"],
+    "Can I get car finance if I'm unemployed?", "Can I get car finance as a student?", "Do I need a driving licence to get car finance?", "What documents do I need for car finance?",
+    "Can I get car finance without proof of income?", "Can I get car finance with a part-time job?", "Can I get car finance as an agency worker?", "Can I get car finance with a disability?",
+    "What is negative equity?", "Can I get car finance as a teacher?", "Can I get car finance in Northern Ireland?", "How long does car finance approval take?"
+  ],
   guides: GUIDES.map((g) => ({ t: titleCase(g.title), u: liveUrl(g) })),
   fallback: "I can help with questions about whether you'll be accepted for car finance. Try asking about income, employment, age, benefits or credit history.",
   fallbackLinks: [{ href: `${BASE}/guides`, text: "Browse all guides" }],
+  checkLink: { href: APPLY_URL, text: "Check my eligibility" },
   others: {
     credit: { name: "My Credit", u: `${BASE}/guide/my-credit` },
     comparing: { name: "Finance Options", u: `${BASE}/guide/finance-options` },
@@ -235,11 +244,16 @@ head = head
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`);
 
 const hero = askHero({
-  top: `      <nav aria-label="Breadcrumb" class="text-sm mb-3"><a href="../" class="underline hover:no-underline">Help &amp; Advice</a> <span aria-hidden="true" class="mx-1">&rsaquo;</span> <span>${esc(CATEGORY.name)}</span></nav>
+  top: `      <nav aria-label="Breadcrumb" class="text-sm mb-3"><a href="../v2/" class="underline hover:no-underline">Help &amp; Advice</a> <span aria-hidden="true" class="mx-1">&rsaquo;</span> <span>${esc(CATEGORY.name)}</span></nav>
       <h1 id="page-title" class="text-4xl md:text-5xl font-bold leading-tight">${esc(CATEGORY.name)}</h1>
       <p class="mt-3 text-sm max-w-[26rem] mx-auto text-white/90">${esc(CATEGORY.intro)}</p>`,
   label: "car finance eligibility",
-  sentence: "Carla, our AI assistant, can help you work out whether you&rsquo;re likely to be accepted and what lenders look for."
+  sentence: "Carla, our AI assistant, can help you work out whether you&rsquo;re likely to be accepted and what lenders look for.",
+  below: `
+      <div class="mt-8">
+        <p class="text-sm text-white/90">Ready to find out for yourself?</p>
+        <a href="${APPLY_URL}" class="inline-block mt-3 bg-teal text-dark-1 font-bold rounded-md px-6 py-3 hover:brightness-95">Check my eligibility${chev}</a>
+      </div>`
 });
 
 // Topic cards: one per group, each jumping to its list further down the page

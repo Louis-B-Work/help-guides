@@ -11,7 +11,7 @@
     "What credit score do I need?",
     "Can I get finance on benefits?",
     "What is a settlement figure?",
-    "Can I give my car back early?"
+    "Can I give back my car early?"
   ];
   const ROTATE_MS = 3200;
 
@@ -75,9 +75,6 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let idx = 0, focused = false;
 
-  // [data-ai-roll] elements (the "Ask Carla …" title on the v2 homepage) show the same question as the search bars
-  const rolls = [...document.querySelectorAll("[data-ai-roll]")];
-  const asSentence = (s) => s.charAt(0).toLowerCase() + s.slice(1);
   const show = (box, text) => {
     const prefix = box.dataset.aiPrefix;
     if (prefix) {
@@ -109,7 +106,6 @@
   };
   const showGhost = (text) => {
     bars.forEach((b) => b.ghost && show(b.ghost, text));
-    rolls.forEach((r) => show(r, asSentence(text)));
   };
   const syncGhostVisibility = () =>
     bars.forEach((b) => b.ghost && b.ghost.classList.toggle("hidden-ghost", b.input.value.length > 0));
@@ -119,7 +115,7 @@
     const next = (idx + 1) % SUGGESTIONS.length;
     const swap = () => { idx = next; showGhost(SUGGESTIONS[idx]); };
     if (reduceMotion) return swap();
-    [...bars.map((b) => b.ghost), ...rolls].forEach((g) => { const t = g && (g.querySelector(".ghost-q") || g.firstElementChild); if (t) t.classList.add("out"); });
+    bars.map((b) => b.ghost).forEach((g) => { const t = g && (g.querySelector(".ghost-q") || g.firstElementChild); if (t) t.classList.add("out"); });
     setTimeout(swap, 340);
   }
   showGhost(SUGGESTIONS[0]);
@@ -189,9 +185,10 @@
     foot.className = "mt-3 text-xs text-gray-500";
     foot.textContent = "AI-generated guidance, not financial advice. ";
     const a = document.createElement("a");
-    a.href = "https://www.carfinance247.co.uk/guide/am-i-eligible";
+    // checkLink (page config): where "check eligibility" should really go, e.g. the apply form from the Am I Eligible page
+    a.href = (CFG.checkLink && CFG.checkLink.href) || "https://www.carfinance247.co.uk/guide/am-i-eligible";
     a.className = "text-primary font-semibold hover:underline";
-    a.textContent = "Check your eligibility";
+    a.textContent = (CFG.checkLink && CFG.checkLink.text) || "Check your eligibility";
     foot.appendChild(a);
     p.appendChild(foot);
   }
@@ -205,6 +202,8 @@
     });
     bar.form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      // Pressed with nothing typed: on forms marked data-ai-empty="focus" just put the cursor in the box rather than asking a question the user didn't choose
+      if (!bar.input.value.trim() && bar.form.dataset.aiEmpty === "focus") { bar.input.focus(); return; }
       const query = bar.input.value.trim() || SUGGESTIONS[idx];
       if (!bar.input.value.trim()) { bars.forEach((b) => { b.input.value = query; }); syncGhostVisibility(); }
       closePanels();
@@ -214,6 +213,112 @@
     });
     bar.form.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanels(); });
   });
+
+  /* ---------- Predictive questions: clicking into a bar that has a [data-ai-suggest] list opens it; typing narrows it ---------- */
+  // CFG.questions is the pool to suggest from (the Am I Eligible page sets its own); other pages use these plus the rolling questions.
+  const QUESTIONS = CFG.questions || [...SUGGESTIONS,
+    "Can I get car finance with a CCJ?", "Can I get car finance with a disability?", "How do I apply for car finance?",
+    "Can I cancel my car finance?", "What's the difference between hire purchase and leasing?", "Can I get finance on a used car?",
+    "Can I get car finance on an older car?", "Can I get car finance with a default?"];
+  const MAX_SUGGESTIONS = 6;
+  const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  function setupSuggest(bar) {
+    const list = bar.form.querySelector("[data-ai-suggest]");
+    if (!list) return;
+    const max = Number(list.dataset.aiSuggestMax) || MAX_SUGGESTIONS;   // the bottom bar shows fewer
+    let shown = [], active = -1, closeTimer;
+
+    const matches = (query) => {
+      const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!tokens.length) return QUESTIONS.slice(0, max);
+      const res = QUESTIONS.filter((q) => tokens.every((t) => new RegExp("(^|[^a-z0-9])" + escapeRe(t)).test(q.toLowerCase())));
+      const lead = query.trim().toLowerCase();
+      // questions that start with what was typed come first
+      return [...res.filter((q) => q.toLowerCase().startsWith(lead)), ...res.filter((q) => !q.toLowerCase().startsWith(lead))].slice(0, max);
+    };
+    const setActive = (i) => {
+      active = i;
+      [...list.querySelectorAll("[role=option]")].forEach((o, n) => o.setAttribute("aria-selected", String(n === i)));
+      if (i >= 0) bar.input.setAttribute("aria-activedescendant", list.querySelectorAll("[role=option]")[i].id);
+      else bar.input.removeAttribute("aria-activedescendant");
+    };
+    const close = () => {
+      list.hidden = true;
+      active = -1;
+      bar.input.setAttribute("aria-expanded", "false");
+      bar.input.removeAttribute("aria-activedescendant");
+    };
+    const choose = (text) => {
+      bars.forEach((b) => { b.input.value = text; });
+      syncGhostVisibility();
+      close();
+      bar.form.requestSubmit();
+    };
+    function open() {
+      clearTimeout(closeTimer);
+      const query = bar.input.value.trim();
+      shown = matches(query);
+      if (!shown.length) return close();
+      list.replaceChildren();
+      const head = document.createElement("li");
+      head.className = "sg-head";
+      head.setAttribute("role", "presentation");
+      head.textContent = query ? "Suggested questions" : "Popular questions";
+      list.appendChild(head);
+      shown.forEach((text, n) => {
+        const li = document.createElement("li");
+        li.id = list.id + "-" + n;
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", "false");
+        const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        icon.setAttribute("viewBox", "0 0 24 24");
+        icon.setAttribute("fill", "currentColor");
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = '<path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/>';
+        const span = document.createElement("span");
+        const at = query ? text.toLowerCase().indexOf(query.toLowerCase()) : -1;
+        if (at >= 0) {
+          const b = document.createElement("b");
+          b.textContent = text.slice(at, at + query.length);
+          span.append(text.slice(0, at), b, text.slice(at + query.length));
+        } else {
+          span.textContent = text;
+        }
+        li.append(icon, span);
+        li.addEventListener("click", () => choose(text));
+        list.appendChild(li);
+      });
+      list.hidden = false;
+      setActive(-1);
+      bar.input.setAttribute("aria-expanded", "true");
+      closePanels();
+    }
+
+    bar.input.addEventListener("focus", open);
+    bar.input.addEventListener("input", open);
+    bar.input.addEventListener("blur", () => { closeTimer = setTimeout(close, 150); });
+    // keep the input focused when an option is pressed, so the click lands before the list closes
+    list.addEventListener("mousedown", (e) => e.preventDefault());
+    bar.input.addEventListener("keydown", (e) => {
+      const open_ = !list.hidden;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (list.hidden) open();
+        if (list.hidden) return;
+        e.preventDefault();
+        const n = shown.length;
+        setActive(e.key === "ArrowDown" ? (active + 1) % n : (active - 1 + n) % n);
+      } else if (e.key === "Enter" && open_ && active >= 0) {
+        e.preventDefault();
+        choose(shown[active]);
+      } else if (e.key === "Escape" && open_) {
+        e.stopPropagation();
+        close();
+      }
+    });
+    bar.form.addEventListener("submit", close);
+  }
+  bars.forEach(setupSuggest);
 
   /* ---------- Sticky dock ---------- */
   const dock = document.getElementById("ai-dock");
