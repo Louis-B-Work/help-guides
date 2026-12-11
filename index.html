@@ -379,6 +379,13 @@ body{line-height:24px}
  .sitenav .mb{display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;color:#fff;font-size:14px;line-height:20px}
  .sitenav .mb:before{content:"";display:block;width:24px;height:24px;background:linear-gradient(#fff,#fff) 3px 5px/18px 2.5px no-repeat,linear-gradient(#fff,#fff) 3px 10.75px/18px 2.5px no-repeat,linear-gradient(#fff,#fff) 3px 16.5px/18px 2.5px no-repeat}
 }
+/* concentric circles on mobile: smaller so the arcs stay visible */
+@media (max-width:700px){
+ .hero:before{width:760px;height:760px;top:-400px}
+ .hero:after{width:480px;height:480px;top:-250px}
+ .start:before{width:700px;height:700px;top:-390px}
+ .start:after{width:420px;height:420px;top:-250px}
+}
 /* footer copied from the live /guides page */
 .cf-ft .text-subtitle2{font-size:14px;font-weight:700;line-height:16px;letter-spacing:.4px}
 .cf-ft .text-subtitle2{font-weight:700;font-family:Helvetica Neue,Helvetica Neue Custom,Arial,sans-serif}
